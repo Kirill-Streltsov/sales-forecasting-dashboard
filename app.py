@@ -98,7 +98,7 @@ frame = data.filter_frame(orders, region=region, category=category)
 st.title("📈 Superstore Sales Forecasting")
 st.markdown(
     "Sales KPIs, region and category drilldown, and a three-month Prophet "
-    "forecast on the Sample Superstore dataset (9,994 orders, 2015 to 2018). "
+    "forecast on the Sample Superstore dataset (9,994 order lines, 2015 to 2018). "
     "The same model and measures back a Power BI report."
 )
 

@@ -62,7 +62,10 @@ Two more checks put these in context:
   shape, and it is worth reading the band as optimistic.
 
 The interval is drawn by simulation, so `forecasting/forecast.py` seeds it;
-retraining reproduces `outputs/forecast.csv` exactly.
+retraining on the same machine reproduces `outputs/forecast.csv` exactly. On a
+different platform Stan's optimizer can land slightly differently (the backtest
+total error came out at -12.4% instead of -12.6% on an Intel Mac), which does
+not change any of the rounded figures above.
 
 All of these are written to `outputs/forecast_metrics.json`, and the aggregate
 ones are shown under the forecast chart in the app, so the day-level noise is
@@ -76,8 +79,8 @@ not the only thing on display.
   moves sales.
 - Cross-validate the horizon with `prophet.diagnostics` rather than a single
   hold-out.
-- Try multiplicative seasonality (sales grow about 20% a year, so the seasonal
-  swings probably grow with them) and widen the interval until its coverage
+- Try multiplicative seasonality (sales grew 29% in 2017 and 20% in 2018, so
+  the seasonal swings probably grow with them) and widen the interval until its coverage
   matches the nominal 90%.
 - Reconcile the slice forecasts so the regions add up to the "All" forecast;
   today each slice is fitted on its own.
